@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creatoria School Logo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: radial-gradient(circle at center, #0a0a0a 0%, #000000 70%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+        
+        .logo-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 3vh;
+            position: relative;
+        }
+        
+        .main-logo {
+            display: flex;
+            align-items: center;
+            gap: 1.5vw;
+            position: relative;
+        }
+        
+        .toggle-icon {
+            width: 8vw;
+            height: 8vw;
+            max-width: 80px;
+            max-height: 80px;
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.3));
+        }
+        
+        .toggle-bg {
+            width: 100%;
+            height: 50%;
+            background: transparent;
+            border: 0.6vw solid #ffffff;
+            border-radius: 50vw;
+            position: absolute;
+            top: 25%;
+            left: 0;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+        
+        .toggle-circle {
+            width: 45%;
+            height: 45%;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 50%;
+            position: absolute;
+            top: 27.5%;
+            left: 12%;
+            box-shadow: 
+                0 4px 12px rgba(0,0,0,0.3),
+                0 0 20px rgba(255,255,255,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+        
+        .brand-text {
+            font-size: clamp(12vw, 20vw, 200px);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            position: relative;
+            text-shadow: 
+                0 0 30px rgba(196,255,14,0.6),
+                0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .brand-white {
+            color: #ffffff;
+            -webkit-text-stroke: 1px rgba(0,0,0,0.3);
+        }
+        
+        .brand-green {
+            color: #C4FF0E;
+            text-shadow: 
+                0 0 40px #C4FF0E,
+                0 0 60px #C4FF0E,
+                0 0 80px #C4FF0E;
+            filter: drop-shadow(0 0 20px #C4FF0E);
+        }
+        
+        .subtitle {
+            font-size: clamp(6vw, 10vw, 100px);
+            font-weight: 800;
+            letter-spacing: 0.3em;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-shadow: 
+                0 0 25px rgba(255,255,255,0.4),
+                0 2px 15px rgba(0,0,0,0.6);
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+        }
+        
+        /* Анимированный фон */
+        .glow-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(196,255,14,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(196,255,14,0.05) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.6; transform: scale(1.05); }
+        }
+        
+        /* Инструкции */
+        .instructions {
+            position: fixed;
+            bottom: 2vh;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: #ffffff;
+            padding: 1vh 2vw;
+            border-radius: 20px;
+            font-size: 3vw;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(196,255,14,0.3);
+            max-width: 90vw;
+        }
+        
+        @media (max-width: 768px) {
+            .instructions { font-size: 4vw; }
+        }
+        
+        @media print, (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .instructions { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div class="logo-container">
+        <div class="main-logo">
+            <div class="toggle-icon">
+                <div class="toggle-bg"></div>
+                <div class="toggle-circle"></div>
+            </div>
+            <div class="brand-text">
+                <span class="brand-white">Creat</span><span class="brand-green">oria</span>
+            </div>
+        </div>
+        <div class="subtitle">School</div>
+    </div>
+    
+    <div class="instructions">
+        📱 Масштабируй браузер для нужного размера • 📸 Скриншот: Cmd+Shift+4 / Win+Shift+S
+    </div>
+</body>
+</html>
